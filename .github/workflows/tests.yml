@@ -1,0 +1,58 @@
+name: Mini Shop tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Test suite
+        type: choice
+        options: [full, smoke]
+        default: full
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUITE: ${{ inputs.suite }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Build and run JUnit
+        if: ${{ env.SUITE != 'smoke' }}
+        run: mvn -B package -Pjunit -Dshop.reports=target/reports/junit
+      - name: Run TestNG regression
+        if: ${{ !cancelled() && env.SUITE != 'smoke' }}
+        run: mvn -B test -Ptestng -Dshop.reports=target/reports/testng
+      - name: Run TestNG smoke
+        if: ${{ !cancelled() }}
+        run: mvn -B test -Ptestng -Dshop.suite=testng-smoke.xml -Dshop.reports=target/reports/smoke
+      - name: Run Selenium
+        if: ${{ !cancelled() && env.SUITE != 'smoke' }}
+        run: |
+          mkdir -p target
+          mvn -B compile exec:java > target/server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 45 --retry-connrefused --retry-delay 1 --max-time 5 \
+            http://localhost:8080/login --output target/login.html
+          mvn -B test -Pselenium -Dshop.reports=target/reports/selenium
+      - name: Upload test reports
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: mini-shop-test-reports
+          path: |
+            target/reports/
+            target/screenshots/
+            target/server.log
+          if-no-files-found: warn

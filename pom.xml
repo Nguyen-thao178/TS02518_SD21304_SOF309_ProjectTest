@@ -10,9 +10,9 @@
     <packaging>war</packaging>
 
     <properties>
+        <shop.reports>${project.build.directory}/surefire-reports</shop.reports>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
+        <maven.compiler.release>17</maven.compiler.release>
         <tomcat.version>10.1.34</tomcat.version>
         <junit.version>5.11.4</junit.version>
         <testng.version>7.10.2</testng.version>
@@ -97,10 +97,6 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
-                <configuration>
-                    <source>17</source>
-                    <target>17</target>
-                </configuration>
             </plugin>
 
             <!-- Chay app nhanh bang: mvn exec:java -->
@@ -116,74 +112,53 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.5.2</version>
+                <version>3.5.6</version>
+                <configuration>
+                    <reportsDirectory>${shop.reports}</reportsDirectory>
+                    <failIfNoTests>true</failIfNoTests>
+                </configuration>
             </plugin>
         </plugins>
     </build>
 
-    <!-- Profiles tach rieng JUnit, TestNG, Selenium de khong xung dot Surefire -->
     <profiles>
         <profile>
             <id>junit</id>
-            <activation>
-                <activeByDefault>true</activeByDefault>
-            </activation>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-surefire-plugin</artifactId>
-                        <version>3.5.2</version>
-                        <configuration>
-                            <includes>
-                                <include>**/junit/*Test.java</include>
-                            </includes>
-                        </configuration>
-                    </plugin>
-                </plugins>
-            </build>
+            <activation><activeByDefault>true</activeByDefault></activation>
+            <properties><junit.includes>**/success/junit/*Test.java</junit.includes></properties>
+            <build><plugins><plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration><includes><include>${junit.includes}</include></includes></configuration>
+            </plugin></plugins></build>
         </profile>
-
         <profile>
             <id>testng</id>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-surefire-plugin</artifactId>
-                        <version>3.5.2</version>
-                        <configuration>
-                            <suiteXmlFiles>
-                                <suiteXmlFile>testng.xml</suiteXmlFile>
-                            </suiteXmlFiles>
-                            <properties>
-                                <property>
-                                    <name>suitethreadpoolsize</name>
-                                    <value>1</value>
-                                </property>
-                            </properties>
-                        </configuration>
-                    </plugin>
-                </plugins>
-            </build>
+            <properties><shop.suite>testng.xml</shop.suite></properties>
+            <build><plugins><plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <dependencies><dependency>
+                    <groupId>org.apache.maven.surefire</groupId>
+                    <artifactId>surefire-testng</artifactId>
+                    <version>3.5.6</version>
+                </dependency></dependencies>
+                <configuration><suiteXmlFiles><suiteXmlFile>${shop.suite}</suiteXmlFile></suiteXmlFiles></configuration>
+            </plugin></plugins></build>
         </profile>
-
         <profile>
             <id>selenium</id>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-surefire-plugin</artifactId>
-                        <version>3.5.2</version>
-                        <configuration>
-                            <includes>
-                                <include>**/selenium/**/*Test.java</include>
-                            </includes>
-                        </configuration>
-                    </plugin>
-                </plugins>
-            </build>
+            <properties><shop.suite>selenium.xml</shop.suite></properties>
+            <build><plugins><plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <dependencies><dependency>
+                    <groupId>org.apache.maven.surefire</groupId>
+                    <artifactId>surefire-testng</artifactId>
+                    <version>3.5.6</version>
+                </dependency></dependencies>
+                <configuration><suiteXmlFiles><suiteXmlFile>${shop.suite}</suiteXmlFile></suiteXmlFiles></configuration>
+            </plugin></plugins></build>
         </profile>
     </profiles>
 </project>
