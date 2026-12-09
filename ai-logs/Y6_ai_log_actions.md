@@ -123,3 +123,4 @@ Tests run: 13, Failures: 1, Errors: 0, Skipped: 1
 ```
 
 Ca đăng xuất bị bỏ qua do phụ thuộc vào ca đăng nhập. Test xuất ảnh và workflow upload artifact. AI đối chiếu thao tác click và assertion URL, sau đó thay việc đọc URL ngay bằng WebDriverWait theo đường dẫn đích. Kỳ vọng chuyển hướng và phụ thuộc TestNG vẫn được kiểm chứng.
+Lần chạy Chrome tiếp theo qua ca đăng nhập, nhưng báo `ProductsSeleniumTest.se08_delete:31 expected [true] but found [false]` ngay sau khi thêm dữ liệu chuẩn bị. AI đối chiếu với việc GET/POST đều điều hướng toàn trang trên JSP. Bản tiếp theo đợi document cũ bị thay và document mới hoàn tất phân tích DOM sau các thao tác click điều hướng, kể cả tạo, tìm, mở sửa và xóa.
