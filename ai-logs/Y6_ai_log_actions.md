@@ -128,3 +128,5 @@ Lần chạy Chrome tiếp theo qua ca đăng nhập, nhưng báo `ProductsSelen
 Chrome báo tiếp lỗi inspector Node with given id does not belong to the document khi kiểm tra phần tử thuộc document đang bị thay. Bản cuối dùng page-load strategy mặc định NORMAL để WebDriver đồng bộ điều hướng, đặt timeout tải trang 40 giây và giữ chờ hiển thị phần tử cùng chờ URL đích.
 
 Chrome vẫn có thể trả dữ liệu trang cũ sau click: SE07 thấy 5 dòng trước khi lọc, SE08 chưa thấy dòng vừa lưu. Bản sửa tiếp theo đánh dấu ngữ cảnh JavaScript của trang cũ và chờ dấu đó biến mất cùng lúc DOM trang mới sẵn sàng. Cách này áp dụng cho cả POST giữ nguyên URL và không gọi WebDriver trên phần tử cũ trong lúc chờ.
+
+Ở máy Windows, Edge với NORMAL có lúc báo Timed out receiving message from renderer sau 40 giây. Edge dùng lại EAGER để chờ DOM, kết hợp chờ document mới sau click. Chrome trên runner tiếp tục dùng NORMAL và chờ document mới.

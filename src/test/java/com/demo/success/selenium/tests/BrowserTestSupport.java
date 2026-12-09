@@ -17,6 +17,7 @@ public class BrowserTestSupport {
     public void openBrowser() {
         if ("edge".equals(System.getProperty("shop.browser", "chrome"))) {
             EdgeOptions options = new EdgeOptions();
+            options.setPageLoadStrategy(PageLoadStrategy.EAGER);
             options.addArguments("--headless=new", "--disable-dev-shm-usage", "--window-size=1440,1000");
             driver = new EdgeDriver(options);
         } else {

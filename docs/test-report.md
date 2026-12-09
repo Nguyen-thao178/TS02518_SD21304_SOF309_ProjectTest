@@ -24,3 +24,5 @@ Có **43 mã test case**, **76 lượt Pass**, **4 lượt Fail** trong các sui
 | SE11 | Lưu nội dung sửa giữ nguyên mã sản phẩm | Bảng vẫn hiển thị tên cũ. Trường ẩn của form là `productId` trong khi servlet đọc `id` |
 
 Chi tiết thao tác, dữ liệu, kỳ vọng và trạng thái từng mã nằm trong [testcase.md](../testcase.md). Bản ghi prompt, nháp và debug ở [Y6](../ai-logs/Y6_ai_log_actions.md). `AppServer` được kiểm tra qua build và chạy ứng dụng, còn JUnit kiểm tra các lớp service, kho dữ liệu và model. Các servlet có test với mock và các luồng trang JSP có test Selenium.
+
+JUnit, TestNG regression, smoke và Selenium đã chạy thành công trên runner Ubuntu với Java 17 và Chrome headless. Workflow đã tải lên artifact mini-shop-test-reports. [Lần chạy CI đã xác minh](https://github.com/Nguyen-thao178/TS02518_SD21304_SOF309_ProjectTest/actions/runs/48262507946).
