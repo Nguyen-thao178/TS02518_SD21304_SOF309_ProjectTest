@@ -34,11 +34,11 @@ public class ProductsPage extends ShopPage {
     public int resultCount() { return driver.findElements(By.cssSelector("#product-table tbody tr")).size(); }
 
     public void edit(String code) {
-        visible(rowFor(code)).findElement(By.cssSelector(".btn-edit")).click();
+        clickAndWaitForNavigation(visible(rowFor(code)).findElement(By.cssSelector(".btn-edit")));
     }
 
     public void delete(String code) {
-        visible(rowFor(code)).findElement(By.cssSelector(".btn-delete")).click();
+        clickAndWaitForNavigation(visible(rowFor(code)).findElement(By.cssSelector(".btn-delete")));
     }
 
     public String formCode() {

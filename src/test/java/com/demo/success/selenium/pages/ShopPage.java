@@ -24,7 +24,18 @@ public class ShopPage {
         input.sendKeys(text);
     }
 
-    protected void click(String id) { visible(By.id(id)).click(); }
+    protected void click(String id) { clickAndWaitForNavigation(visible(By.id(id))); }
+
+    protected void clickAndWaitForNavigation(WebElement control) {
+        JavascriptExecutor script = (JavascriptExecutor) driver;
+        script.executeScript("window.miniShopTestPreviousPage = true");
+        control.click();
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .ignoring(WebDriverException.class)
+                .withMessage("Expected a new Mini Shop page after clicking the control")
+                .until(browser -> Boolean.TRUE.equals(script.executeScript(
+                        "return window.miniShopTestPreviousPage !== true && document.readyState !== 'loading'")));
+    }
 
     public String error() { return visible(By.id("error-msg")).getText(); }
 

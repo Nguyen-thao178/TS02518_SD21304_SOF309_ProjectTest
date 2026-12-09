@@ -126,3 +126,5 @@ Ca đăng xuất bị bỏ qua do phụ thuộc vào ca đăng nhập. Test xu�
 Lần chạy Chrome tiếp theo qua ca đăng nhập, nhưng báo `ProductsSeleniumTest.se08_delete:31 expected [true] but found [false]` ngay sau khi thêm dữ liệu chuẩn bị. AI đối chiếu với việc GET/POST đều điều hướng toàn trang trên JSP. Bản tiếp theo đợi document cũ bị thay và document mới hoàn tất phân tích DOM sau các thao tác click điều hướng, kể cả tạo, tìm, mở sửa và xóa.
 
 Chrome báo tiếp lỗi inspector Node with given id does not belong to the document khi kiểm tra phần tử thuộc document đang bị thay. Bản cuối dùng page-load strategy mặc định NORMAL để WebDriver đồng bộ điều hướng, đặt timeout tải trang 40 giây và giữ chờ hiển thị phần tử cùng chờ URL đích.
+
+Chrome vẫn có thể trả dữ liệu trang cũ sau click: SE07 thấy 5 dòng trước khi lọc, SE08 chưa thấy dòng vừa lưu. Bản sửa tiếp theo đánh dấu ngữ cảnh JavaScript của trang cũ và chờ dấu đó biến mất cùng lúc DOM trang mới sẵn sàng. Cách này áp dụng cho cả POST giữ nguyên URL và không gọi WebDriver trên phần tử cũ trong lúc chờ.
