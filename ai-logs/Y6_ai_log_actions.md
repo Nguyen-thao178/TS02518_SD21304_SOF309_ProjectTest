@@ -114,3 +114,12 @@ java.lang.AssertionError: expected [Updated widget] but found [Original widget]
 | Sửa trực tiếp lỗi Mini Shop | Ghi nhận ba lỗi cho phía phát triển theo phạm vi README |
 
 Kết quả và minh chứng chạy cuối ở [báo cáo kiểm thử](../docs/test-report.md).
+
+## Debug lần chạy GitHub Actions đầu
+
+```text
+AuthSeleniumTest.se03_login:42 expected [/products] but found [/login]
+Tests run: 13, Failures: 1, Errors: 0, Skipped: 1
+```
+
+Ca đăng xuất bị bỏ qua do phụ thuộc vào ca đăng nhập. Test xuất ảnh và workflow upload artifact. AI đối chiếu thao tác click và assertion URL, sau đó thay việc đọc URL ngay bằng WebDriverWait theo đường dẫn đích. Kỳ vọng chuyển hướng và phụ thuộc TestNG vẫn được kiểm chứng.

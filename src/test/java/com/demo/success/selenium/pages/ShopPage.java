@@ -31,4 +31,10 @@ public class ShopPage {
     public String success() { return visible(By.id("success-msg")).getText(); }
 
     public String path() { return java.net.URI.create(driver.getCurrentUrl()).getPath(); }
+
+    public void waitForPath(String expectedPath) {
+        new WebDriverWait(driver, Duration.ofSeconds(8))
+                .withMessage("Expected browser path " + expectedPath)
+                .until(browser -> path().equals(expectedPath));
+    }
 }

@@ -58,7 +58,9 @@ public class BrowserTestSupport {
         LoginPage login = new LoginPage(driver);
         login.open();
         login.submit("admin", "Admin@123");
-        return new ProductsPage(driver);
+        ProductsPage products = new ProductsPage(driver);
+        products.waitForPath("/products");
+        return products;
     }
 
     protected String uniqueKey() {

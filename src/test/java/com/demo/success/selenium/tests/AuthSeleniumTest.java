@@ -12,7 +12,7 @@ public class AuthSeleniumTest extends BrowserTestSupport {
         register.open();
         register.submit(username, username + "@example.com", "Pass01", "Pass01");
         LoginPage login = new LoginPage(driver);
-        assertEquals(login.path(), "/login");
+        login.waitForPath("/login");
         assertTrue(login.success().contains("Dang ky thanh cong"));
         login.submit(username, "Pass01");
         assertTrue(new ProductsPage(driver).welcome().contains(username));
@@ -39,7 +39,6 @@ public class AuthSeleniumTest extends BrowserTestSupport {
     @Test(groups = {"smoke", "regression"})
     public void se03_login() {
         ProductsPage products = loginAsAdmin();
-        assertEquals(products.path(), "/products");
         assertTrue(products.welcome().contains("admin"));
     }
 
@@ -56,7 +55,7 @@ public class AuthSeleniumTest extends BrowserTestSupport {
         LoginPage login = new LoginPage(driver);
         login.open();
         login.submit(username, password);
-        assertEquals(login.path(), "/login");
+        login.waitForPath("/login");
         assertEquals(login.error(), error);
     }
 
@@ -64,8 +63,8 @@ public class AuthSeleniumTest extends BrowserTestSupport {
     public void se05_logoutAndProtectProducts() {
         ProductsPage products = loginAsAdmin();
         products.logout();
-        assertEquals(products.path(), "/login");
+        products.waitForPath("/login");
         products.open();
-        assertEquals(products.path(), "/login");
+        products.waitForPath("/login");
     }
 }
