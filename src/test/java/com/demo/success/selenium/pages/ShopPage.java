@@ -24,16 +24,7 @@ public class ShopPage {
         input.sendKeys(text);
     }
 
-    protected void click(String id) { clickAndWaitForPage(visible(By.id(id))); }
-
-    protected void clickAndWaitForPage(WebElement control) {
-        WebElement previousDocument = driver.findElement(By.tagName("html"));
-        control.click();
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(8));
-        wait.until(ExpectedConditions.stalenessOf(previousDocument));
-        wait.until(browser -> !"loading".equals(
-                ((JavascriptExecutor) browser).executeScript("return document.readyState")));
-    }
+    protected void click(String id) { visible(By.id(id)).click(); }
 
     public String error() { return visible(By.id("error-msg")).getText(); }
 
